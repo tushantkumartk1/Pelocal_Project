@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pelocal_project</title>
+    <link rel="stylesheet" href="{% static 'tasks/styles.css' %}" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <a class="brand" href="/">pelocal_project</a>
+      </div>
+    </header>
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <small>pelocal_project</small>
+      </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

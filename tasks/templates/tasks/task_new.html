@@ -1,0 +1,52 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+
+{% block content %}
+  <div class="page-title">
+    <h1>Add task</h1>
+    <a class="btn secondary" href="/">Back</a>
+  </div>
+
+  <div id="flash" class="flash" style="display:none;"></div>
+
+  <div class="card">
+    <form id="task-form">
+      <div class="form-row">
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" required maxlength="200" />
+      </div>
+
+      <div class="form-row">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" maxlength="2000"></textarea>
+      </div>
+
+      <div class="form-row">
+        <label for="due_date">Due date</label>
+        <input id="due_date" name="due_date" type="date" />
+      </div>
+
+      <div class="form-row">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="pending" selected>pending</option>
+          <option value="in_progress">in_progress</option>
+          <option value="done">done</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" type="submit">Create</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'tasks/app.js' %}"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      window.TodoUI.bindCreateForm();
+    });
+  </script>
+{% endblock %}
